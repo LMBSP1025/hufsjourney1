@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제48대 총학생회 선거운동본부 「여정」 — 65대 정책 아카이브</title>
+
+  <!-- 웹폰트 폴백 (로컬 외대체 미설치 환경 대비 정제된 세리프·산세리프 조화) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. 한국외국어대학교 전용서체 (외대체 / HUFS Font) 선언
+       ========================================================================== */
+    @font-face {
+      font-family: '외대체';
+      src: url('hufsfont/OTF/한국외대체M.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'HUFS';
+      src: local('HUFS Medium'), local('HUFS Regular'), local('한국외대체'), local('외대체');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       2. 「여정」 브랜드 컬러 & 타이포그래피 토큰 (저채도·고품격 팔레트)
+       ========================================================================== */
+    :root {
+      --bg-ivory: #F7F4EE;        /* Journey Ivory: 차분한 미색 종이 바탕 */
+      --bg-surface: #FDFBF7;      /* 보조 표면 */
+      --bg-paper-deep: #EFEAE1;   /* 미세 음영 면 */
+
+      --crimson-path: #6E0000;    /* Crimson Path: 묵직한 진홍·버건디 핵심 포인트 */
+      --deep-rose: #be483d;       /* Deep Rose: 절제된 보조 포인트 */
+
+      --ink-primary: #1D1B1A;     /* Deep Charcoal Ink: 깊이 있는 먹색 */
+      --ink-secondary: #58524D;   /* 보조 잉크 */
+      --ink-muted: #847D76;       /* 메타 라벨 잉크 */
+
+      --hairline: #DDD6CC;        /* 1px 헤어라인 구분선 */
+      --hairline-strong: #C5BCB0; /* 강조 직선 */
+
+      --font-display: 'HUFS', '한국외대체', '외대체', 'Noto Serif KR', Georgia, serif;
+      --font-body: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1180px;
+    }
+
+    /* ==========================================================================
+       3. 베이스 리셋 & 종이 질감 에디토리얼 바탕
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 미세한 한지·코튼 텍스처 오버레이 */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background-color: var(--crimson-path);
+      color: var(--bg-ivory);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .editorial-wrap {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .meta-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson-path);
+    }
+
+    .meta-label-muted {
+      color: var(--ink-muted);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. 상단 고정 인덱스 바
+       ========================================================================== */
+    .index-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .index-bar-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-index {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 42px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-index .eng {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--crimson-path);
+      font-weight: 700;
+    }
+
+    .brand-index .divider-dot {
+      color: var(--hairline-strong);
+    }
+
+    .index-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .index-nav a {
+      position: relative;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 4px 0;
+      transition: color 0.3s var(--ease-editorial);
+    }
+
+    .index-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--crimson-path);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-editorial);
+    }
+
+    .index-nav a:hover,
+    .index-nav a.active {
+      color: var(--crimson-path);
+    }
+
+    .index-nav a:hover::after,
+    .index-nav a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* ==========================================================================
+       5. 섹션 1: 히어로 섹션 (정책자료집 서지 인덱스 + 출마 선언)
+       ========================================================================== */
+    .hero-section {
+      padding-top: 128px;
+      padding-bottom: 96px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      margin-bottom: 56px;
+      border-bottom: 1px solid var(--crimson-path);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .hero-monograph-index {
+      border-top: 1px solid var(--ink-primary);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .monograph-title-block {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .monograph-edition {
+      font-family: '외대체';
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      color: var(--crimson-path);
+      margin-top: 8px;
+    }
+
+    .monograph-toc {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .monograph-toc li {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .monograph-toc a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 11px 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      transition: color 0.25s var(--ease-editorial);
+    }
+
+    .monograph-toc a:hover {
+      color: var(--crimson-path);
+    }
+
+    .monograph-toc .toc-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--crimson-path);
+    }
+
+    .monograph-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .stat-cell {
+      padding: 16px 0;
+    }
+
+    .stat-cell:first-child {
+      border-right: 1px solid var(--hairline);
+      padding-right: 16px;
+    }
+
+    .stat-cell:last-child {
+      padding-left: 16px;
+    }
+
+    .stat-val {
+      font-family: '외대체';
+      font-size: 24px;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .hero-copy {
+      padding-top: 4px;
+    }
+
+    .hero-slogan-kicker {
+      font-family: '외대체';
+      font-size: 17px;
+      color: var(--deep-rose);
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero-headline {
+      font-family: '외대체';
+      font-size: clamp(34px, 4.2vw, 52px);
+      line-height: 1.26;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin-bottom: 32px;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--crimson-path);
+    }
+
+    .hero-hairline-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--hairline);
+      margin-bottom: 32px;
+    }
+
+    .hero-declaration {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+      margin-bottom: 40px;
+    }
+
+    .hero-declaration strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .editorial-link-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 26px;
+      background-color: var(--crimson-path);
+      color: var(--bg-ivory);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--crimson-path);
+      transition: background-color 0.35s var(--ease-editorial), color 0.35s var(--ease-editorial);
+    }
+
+    .editorial-link-primary:hover {
+      background-color: transparent;
+      color: var(--crimson-path);
+    }
+
+    .editorial-link-secondary {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--ink-primary);
+      padding-bottom: 4px;
+      transition: color 0.3s var(--ease-editorial), border-color 0.3s var(--ease-editorial);
+    }
+
+    .editorial-link-secondary:hover {
+      color: var(--crimson-path);
+      border-color: var(--crimson-path);
+    }
+
+    /* ==========================================================================
+       6. 스크롤 흐름을 잇는 단 하나의 1px 크림슨 패스(Path) 척추 구조
+       ========================================================================== */
+    .narrative-spine-wrapper {
+      position: relative;
+    }
+
+    .crimson-path-spine {
+      position: absolute;
+      left: 32px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--hairline);
+      pointer-events: none;
+    }
+
+    .crimson-path-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1px;
+      height: 0%;
+      background-color: var(--crimson-path);
+      transition: height 0.15s linear;
+    }
+
+    .section-block {
+      padding: 104px 0;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .section-header-grid {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      gap: 48px;
+      margin-bottom: 64px;
+      align-items: start;
+    }
+
+    .section-index-col {
+      position: relative;
+    }
+
+\
+    .section-title {
+      font-family: '외대체';
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       7. 섹션 2: 기조 해제 및 색상 해제 (직각 스퀘어 스와치 + 선언문)
+       ========================================================================== */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      gap: 48px;
+    }
+
+    .manifesto-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .manifesto-lead {
+      font-family: '외대체';
+      font-size: 21px;
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .manifesto-lead span {
+      color: var(--crimson-path);
+    }
+
+    .manifesto-paragraphs p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+      margin-bottom: 20px;
+    }
+
+    .manifesto-paragraphs p:last-child {
+      margin-bottom: 0;
+    }
+
+    .color-system-area {
+      padding-top: 56px;
+    }
+
+    .color-system-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .color-system-intro h3 {
+      font-family: '외대체';
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+    }
+
+    .swatch-item {
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .swatch-square {
+      width: 100%;
+      height: 108px;
+      border-radius: 0;
+      margin-bottom: 22px;
+      border: 1px solid rgba(29, 27, 26, 0.12);
+    }
+
+    .swatch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .swatch-name {
+      font-family: '외대체';
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .swatch-hex {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    .swatch-keyword {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--crimson-path);
+      margin-bottom: 8px;
+    }
+
+    .swatch-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    .color-closing-note {
+      margin-top: 32px;
+      padding-left: 20px;
+      border-left: 2px solid var(--crimson-path);
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-primary);
+      max-width: 68ch;
+    }
+
+    /* ==========================================================================
+       8. 섹션 3: 65대 핵심 공약 및 실행 로드맵 아카이브
+       ========================================================================== */
+    .archive-controls {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .tab-switcher {
+      display: flex;
+      border-bottom: 1px solid var(--hairline);
+      gap: 32px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 12px 0;
+      font-family: '외대체';
+      font-size: 17px;
+      color: var(--ink-muted);
+      transition: color 0.3s var(--ease-editorial);
+    }
+
+    .tab-btn.active {
+      color: var(--crimson-path);
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--crimson-path);
+      transform: scaleX(0);
+      transition: transform 0.35s var(--ease-editorial);
+    }
+
+    .tab-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .domain-filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .domain-filter-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: all 0.25s var(--ease-editorial);
+    }
+
+    .domain-filter-btn:hover {
+      color: var(--crimson-path);
+    }
+
+    .domain-filter-btn.active {
+      color: var(--crimson-path);
+      font-weight: 700;
+      border-bottom-color: var(--crimson-path);
+    }
+
+    .search-line-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+    }
+
+    .search-line-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline-strong);
+      padding: 6px 2px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.25s var(--ease-editorial);
+    }
+
+    .search-line-input:focus {
+      border-bottom-color: var(--crimson-path);
+    }
+
+    .search-count-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--crimson-path);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .archive-panel {
+      display: none;
+    }
+
+    .archive-panel.active {
+      display: block;
+    }
+
+    /* [뷰 A] 65대 정책 헤어라인 아코디언 리스트 */
+    .pledge-list-wrap {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      gap: 48px;
+    }
+
+    .pledge-sidebar-summary {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .pledge-sidebar-summary strong {
+      display: block;
+      font-family: '외대체';
+      font-size: 16px;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-actions {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .text-action-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 2px;
+      transition: color 0.25s var(--ease-editorial), border-color 0.25s var(--ease-editorial);
+    }
+
+    .text-action-btn:hover {
+      color: var(--crimson-path);
+      border-bottom-color: var(--crimson-path);
+    }
+
+    .pledge-hairline-list {
+      border-top: 1px solid var(--ink-primary);
+    }
+
+    .pledge-row {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pledge-trigger {
+      width: 100%;
+      padding: 20px 4px;
+      display: grid;
+      grid-template-columns: 58px 160px 1fr 84px 24px;
+      gap: 14px;
+      align-items: baseline;
+      text-align: left;
+      transition: background-color 0.25s var(--ease-editorial);
+    }
+
+    .pledge-trigger:hover {
+      background-color: rgba(122, 31, 43, 0.03);
+    }
+
+    .pledge-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--crimson-path);
+    }
+
+    .pledge-domain {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--deep-rose);
+    }
+
+    .pledge-title {
+      font-family: '외대체';
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    .pledge-month-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .pledge-row.open .pledge-title {
+      color: var(--crimson-path);
+    }
+
+    .pledge-plus {
+      font-size: 16px;
+      color: var(--ink-muted);
+      text-align: right;
+      transition: transform 0.35s var(--ease-editorial);
+    }
+
+    .pledge-row.open .pledge-plus {
+      transform: rotate(45deg);
+      color: var(--crimson-path);
+    }
+
+    .pledge-drawer {
+      display: none;
+      padding: 8px 24px 32px 58px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .pledge-row.open .pledge-drawer {
+      display: block;
+    }
+
+    .pledge-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding-top: 20px;
+    }
+
+    .pledge-detail-col {
+      border-left: 1px solid var(--hairline);
+      padding-left: 16px;
+    }
+
+    .pledge-detail-col:first-child {
+      border-left: 2px solid var(--crimson-path);
+    }
+
+    .pledge-detail-col h5 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson-path);
+      margin-bottom: 8px;
+    }
+
+    .pledge-detail-col p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    /* [뷰 B] 직선형 점-점 연간 실행 로드맵 (2026.12 ~ 2027.12) */
+    .roadmap-layout {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      gap: 48px;
+    }
+
+    .roadmap-timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .roadmap-timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 10px;
+      bottom: 12px;
+      width: 1px;
+      background-color: var(--crimson-path);
+    }
+
+    .roadmap-step {
+      position: relative;
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .roadmap-step:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .roadmap-node {
+      position: absolute;
+      left: -36px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--bg-ivory);
+      border: 2px solid var(--crimson-path);
+    }
+    h1{
+      font-weight: normal;
+    
+    }
+    .roadmap-step.major .roadmap-node {
+      background-color: var(--crimson-path);
+    }
+
+    .roadmap-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .roadmap-month {
+      font-family: '외대체';
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      color: var(--crimson-path);
+    }
+
+    .roadmap-phase {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--deep-rose);
+    }
+
+    .roadmap-summary {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-primary);
+      max-width: 68ch;
+      margin-bottom: 18px;
+    }
+
+    .roadmap-items {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .roadmap-items li {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .roadmap-items li:last-child {
+      border-bottom: none;
+    }
+
+    .roadmap-item-btn {
+      width: 100%;
+      padding: 12px 4px;
+      display: grid;
+      grid-template-columns: 54px 150px 1fr 24px;
+      gap: 14px;
+      align-items: baseline;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.65;
+      transition: background-color 0.2s var(--ease-editorial);
+    }
+
+    .roadmap-item-btn:hover {
+      background-color: rgba(122, 31, 43, 0.03);
+    }
+
+    .roadmap-item-btn .item-id {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--crimson-path);
+    }
+
+    .roadmap-item-btn .item-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .roadmap-item-btn .item-name {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .roadmap-item-detail {
+      display: none;
+      padding: 14px 18px 20px 54px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--hairline);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    .roadmap-items li.open .roadmap-item-detail {
+      display: block;
+    }
+
+    .roadmap-item-detail p {
+      margin-bottom: 8px;
+    }
+
+    .roadmap-item-detail p:last-child {
+      margin-bottom: 0;
+    }
+
+    .roadmap-item-detail strong {
+      color: var(--crimson-path);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    /* ==========================================================================
+       9. 섹션 4: 후보단 소개 및 공식 소통 푸터
+       ========================================================================== */
+    .candidates-section {
+      padding: 104px 0 80px;
+    }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      gap: 48px;
+    }
+
+    .candidate-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--ink-primary);
+      border-left: 1px solid var(--hairline);
+    }
+
+    .candidate-card {
+      padding: 40px 36px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+    }
+
+    .candidate-role {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--crimson-path);
+      margin-bottom: 12px;
+    }
+
+    .candidate-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .candidate-name {
+      font-family: '외대체';
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .candidate-dept {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .candidate-quote {
+      font-family: '외대체';
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      margin-bottom: 20px;
+    }
+
+    .candidate-history {
+      list-style: none;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+    }
+
+    .candidate-history li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .candidate-history li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--crimson-path);
+    }
+
+    .editorial-footer {
+      border-top: 1px solid var(--ink-primary);
+      background-color: var(--bg-paper-deep);
+      padding: 56px 0 64px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 6fr 6fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .footer-brand-title {
+      font-family: '외대체';
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .footer-slogan {
+      font-size: 14.5px;
+      color: var(--crimson-path);
+      font-weight: 600;
+    }
+
+    .footer-channels {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .channel-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .channel-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--ink-primary);
+      padding-bottom: 2px;
+      transition: color 0.25s var(--ease-editorial), border-color 0.25s var(--ease-editorial);
+    }
+
+    .channel-links a:hover {
+      color: var(--crimson-path);
+      border-color: var(--crimson-path);
+    }
+
+    .footer-copyright {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       10. 반응형 미디어 쿼리
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .section-header-grid,
+      .manifesto-grid,
+      .archive-controls,
+      .pledge-list-wrap,
+      .roadmap-layout,
+      .candidates-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .manifesto-body,
+      .swatch-grid,
+      .candidate-pair,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .pledge-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .footer-channels {
+        align-items: flex-start;
+      }
+
+      .crimson-path-spine {
+        left: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .editorial-wrap,
+      .index-bar-inner {
+        padding: 0 20px;
+      }
+
+      .index-nav {
+        gap: 14px;
+      }
+
+      .index-nav a {
+        font-size: 12px;
+      }
+
+      .brand-index .full-text {
+        display: none;
+      }
+
+      .pledge-trigger {
+        grid-template-columns: 48px 1fr 24px;
+      }
+
+      .pledge-domain,
+      .pledge-month-tag {
+        display: none;
+      }
+
+      .pledge-drawer {
+        padding: 12px 16px 24px 16px;
+      }
+
+      .roadmap-item-btn {
+        grid-template-columns: 46px 1fr 24px;
+      }
+
+      .roadmap-item-btn .item-cat {
+        display: none;
+      }
+
+      .roadmap-item-detail {
+        padding: 12px 14px 16px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. 상단 고정 인덱스 바
+       ======================================================================== -->
+  <header class="index-bar">
+    <div class="index-bar-inner">
+      <a href="#top" class="brand-index">
+        <img class="brand-logo" src="https://i.ibb.co/S9mTpQg/20.png" alt="여정" />
+        <span class="full-text">제48대 총학생회 선거운동본부</span>
+        <span class="divider-dot">·</span>
+        <span class="eng">HUFS GLOBAL</span>
+      </a>
+
+      <nav class="index-nav" aria-label="주요 섹션 이동">
+        <a href="#philosophy">기조·색상 해제</a>
+        <a href="#pledges">65대 공약·로드맵</a>
+        <a href="#candidates">후보단 소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. 히어로 섹션 (정책자료집 서지 인덱스 + 출마 선언)
+       ======================================================================== -->
+  <section id="top" class="hero-section">
+    <div class="editorial-wrap">
+      <div class="hero-meta-strip">
+        <span class="meta-label">HANKUK UNIVERSITY OF FOREIGN STUDIES · GLOBAL CAMPUS</span>
+        <span class="meta-label meta-label-muted">48TH STUDENT COUNCIL CAMPAIGN · 65 POLICIES MONOGRAPH</span>
+      </div>
+
+      <div class="hero-grid">
+        <!-- 좌측: 정갈한 정책자료집 목차·통계 인덱스 -->
+        <aside class="hero-monograph-index reveal" aria-label="정책자료집 구성 안내">
+          <div>
+            <div class="monograph-title-block">
+              <span class="meta-label">POLICY ARCHIVE INDEX</span>
+              <div class="monograph-edition">제48대 「여정」 정책집</div>
+            </div>
+
+            <ul class="monograph-toc">
+              <li>
+                <a href="#philosophy">
+                  <span>01. 기조 및 색상 해제</span>
+                  <span class="toc-num">MANIFESTO</span>
+                </a>
+              </li>
+              <li>
+                <a href="#pledges">
+                  <span>02. 9대 분야 65대 정책 아카이브</span>
+                  <span class="toc-num">65 POLICIES</span>
+                </a>
+              </li>
+              <li>
+                <a href="#pledges" onclick="switchArchiveTabByName('roadmap')">
+                  <span>03. 13개월 연간 실행 로드맵</span>
+                  <span class="toc-num">2026.12—2027.12</span>
+                </a>
+              </li>
+              <li>
+                <a href="#candidates">
+                  <span>04. 정·부후보단 소개</span>
+                  <span class="toc-num">CANDIDATES</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="monograph-stats">
+            <div class="stat-cell">
+              <div class="stat-val">9대 분야</div>
+              <div class="stat-desc">캠퍼스 전 영역 정책 체계</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val">65개 과제</div>
+              <div class="stat-desc">현황·해법·결과물 완비</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 우측: 외대체 기반 출마 선언 헤드라인 & 서문 -->
+        <div class="hero-copy reveal">
+          <p class="hero-slogan-kicker">“언제나 그대와, 당신과 함께하는 여정”</p>
+          <h1 class="hero-headline">
+            멈춰 있던 시계를 다시 움직여,<br />
+            학우의 <em>온전한 주권</em>을 되찾겠습니다.
+          </h1>
+
+          <div class="hero-hairline-rule"></div>
+
+          <p class="hero-declaration">
+            한국외국어대학교 글로벌캠퍼스 제48대 총학생회 선거운동본부 <strong>「여정」</strong>은 길어진 비상대책위원회 체제의 공백과 학생 사회의 무력감을 끝내기 위해 출범했습니다. 일방적인 학사구조 개편과 기약 없이 멈춰 선 중앙도서관 리모델링, 좁혀지지 않는 불통의 간극 앞에서도 이제는 학우가 학교 운영의 당당한 주체로 서야 합니다. 축적된 실무 역량과 검증된 65대 실행 로드맵으로 글로벌캠퍼스의 오늘을 바로잡고, 가장 확실한 내일의 길을 함께 열어가겠습니다.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#pledges" class="editorial-link-primary">
+              <span>65대 정책 아카이브 및 실행 로드맵 열람</span>
+              <span>→</span>
+            </a>
+            <a href="#philosophy" class="editorial-link-secondary">기조 및 색상 해제 읽기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. 서사 척추 래퍼 (스크롤을 따라 흐르는 단 하나의 1px 크림슨 직선)
+       ======================================================================== -->
+  <div class="narrative-spine-wrapper" id="spineWrapper">
+    <div class="crimson-path-spine" aria-hidden="true">
+      <div class="crimson-path-progress" id="spineProgress"></div>
+    </div>
+
+    <!-- ======================================================================
+         섹션 2: 기조 해제 및 색상 해제
+         ====================================================================== -->
+    <section id="philosophy" class="section-block">
+      <div class="editorial-wrap">
+        <div class="section-header-grid reveal">
+          <div class="section-index-col">
+            <span class="meta-label">SECTION 01 · MANIFESTO</span>
+            <h2 class="section-title">기조 및 색상 해제</h2>
+          </div>
+          <div>
+            <p class="meta-label meta-label-muted" style="margin-top: 6px;">
+              OUTWARD STRENGTH, INWARD WARMTH — 외강내유(外剛內柔)의 리더십
+            </p>
+          </div>
+        </div>
+
+        <div class="manifesto-grid reveal">
+          <div></div>
+          <div>
+            <div class="manifesto-body">
+              <div class="manifesto-lead">
+                혼자 삼키던 불편과 한숨이<br />
+                우리가 함께 걷는 <span>단단한 변화의 길</span>이<br />
+                될 때까지 멈추지 않겠습니다.
+              </div>
+              <div class="manifesto-paragraphs">
+                <p>
+                  선거운동본부 「여정」은 학우 여러분이 서 있는 모든 순간에 ‘언제나 그대와’ 나란히 발맞추며, 멈춰 있던 캠퍼스에 새로운 변화의 길을 열겠다는 의지를 담고 있습니다. 임시방편에 그치는 행정이 아니라 끝까지 책임지고 매듭짓는 학교를 구현하기 위해, 학생의 권익과 불합리한 행정 앞에서는 누구보다 단호하게 길을 내고(외강), 학우 한 사람 한 사람의 일상 곁에서는 깊은 공감과 온기로 호흡하는(내유) 총학생회가 되겠습니다.
+                </p>
+                <p>
+                  기존 학생회 조직의 인맥도, 미리 주어진 정보의 특혜도 없었습니다. 오직 학교를 정상화하겠다는 진심 하나로 평범한 학우들과 출발한 「여정」은 8천 학우 모두의 목소리를 유일한 나침반 삼아 가장 투명하고 검증 가능한 학생자치를 실현하겠습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- 색상 해제 (직각 스퀘어 컬러 스와치 3종) -->
+            <div class="color-system-area">
+              <div class="color-system-intro">
+                <h3>「여정」 공식 브랜드 컬러 시스템</h3>
+                <span class="meta-label meta-label-muted">LOW-SATURATION EDITORIAL PALETTE</span>
+              </div>
+
+              <div class="swatch-grid">
+                <article class="swatch-item">
+                  <div>
+                    <div class="swatch-square" style="background-color: #7A1F2B;"></div>
+                    <div class="swatch-header">
+                      <h4 class="swatch-name">크림슨 패스</h4>
+                      <span class="swatch-hex">#7A1F2B</span>
+                    </div>
+                    <p class="swatch-keyword">돌파력 · 실무 역량 · 선명한 길</p>
+                  </div>
+                  <p class="swatch-desc">
+                    묵직하고 강렬한 붓터치의 진홍빛은 고착화된 캠퍼스의 난제들을 정면으로 돌파하는 추진력과 흔들리지 않는 실무 경험, 학우들과 함께 개척해 나갈 선명한 ‘길(Path)’을 상징합니다.
+                  </p>
+                </article>
+
+                <article class="swatch-item">
+                  <div>
+                    <div class="swatch-square" style="background-color: #9E3342;"></div>
+                    <div class="swatch-header">
+                      <h4 class="swatch-name">딥 로즈</h4>
+                      <span class="swatch-hex">#9E3342</span>
+                    </div>
+                    <p class="swatch-keyword">깊은 공감 · 존중 · 다정한 온기</p>
+                  </div>
+                  <p class="swatch-desc">
+                    깊이 있고 성숙한 장밋빛은 학우 한 사람 한 사람의 목소리에 귀 기울이는 깊은 공감과 존중, ‘언제나 그대와’ 동행하겠다는 따뜻한 진정성을 담고 있습니다.
+                  </p>
+                </article>
+
+                <article class="swatch-item">
+                  <div>
+                    <div class="swatch-square" style="background-color: #F7F4EE;"></div>
+                    <div class="swatch-header">
+                      <h4 class="swatch-name">여정 아이보리</h4>
+                      <span class="swatch-hex">#F7F4EE</span>
+                    </div>
+                    <p class="swatch-keyword">투명한 소통 · 포용의 바탕</p>
+                  </div>
+                  <p class="swatch-desc">
+                    한지처럼 차분하고 정갈한 미색 바탕은 그 모든 걸음을 숨김없이 투명하게 기록하고, 어떠한 학우도 소외되지 않도록 넓게 포용하는 열린 자치의 기반을 나타냅니다.
+                  </p>
+                </article>
+              </div>
+
+              <p class="color-closing-note">
+                「여정」은 단단한 책임감 위에 다정한 온기를 더해, 언제나 그대와 함께 가장 확실한 내일의 길을 걷는 총학생회가 되겠습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         섹션 3: 65대 핵심 공약 및 실행 로드맵 아카이브
+         ====================================================================== -->
+    <section id="pledges" class="section-block">
+      <div class="editorial-wrap">
+        <div class="section-header-grid reveal">
+          <div class="section-index-col">
+            <span class="meta-label">SECTION 02 · 65 POLICIES ARCHIVE</span>
+            <h2 class="section-title">65대 정책 및 연간 실행 로드맵</h2>
+          </div>
+          <div>
+            <p class="meta-label meta-label-muted" style="margin-top: 6px;">
+              9 DOMAINS · ALL 65 PLEDGES &amp; 13-MONTH EXECUTION TIMELINE (2026.12 — 2027.12)
+            </p>
+          </div>
+        </div>
+
+        <div class="archive-controls reveal">
+          <div></div>
+          <div>
+            <div class="tab-switcher" role="tablist">
+              <button id="tab-btn-domains" class="tab-btn active" role="tab" aria-selected="true" onclick="switchArchiveTab('domains', this)">
+                01. 9대 분야 65대 정책 전체 목록
+              </button>
+              <button id="tab-btn-roadmap" class="tab-btn" role="tab" aria-selected="false" onclick="switchArchiveTab('roadmap', this)">
+                02. 연간 실행 로드맵 (2026.12 – 2027.12)
+              </button>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="domain-filter-strip" id="domainFilterStrip" aria-label="9대 정책 분야 필터">
+                <!-- JS로 9대 분야 필터 렌더링 -->
+              </div>
+
+              <div class="search-line-box">
+                <input
+                  type="text"
+                  id="policySearchInput"
+                  class="search-line-input"
+                  placeholder="공약명, 문제점, 해결 방안 키워드로 65대 정책 검색..."
+                  oninput="handlePolicySearch(this.value)"
+                />
+                <span class="search-count-label" id="searchCountLabel">총 65개 정책</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- [패널 1] 65대 정책 헤어라인 아코디언 리스트 -->
+        <div id="panel-domains" class="archive-panel active reveal">
+          <div class="pledge-list-wrap">
+            <aside class="pledge-sidebar-summary">
+              <strong id="selectedDomainHeading">전체 9대 분야 65대 정책</strong>
+              <p id="selectedDomainCount">총 65개 정책 전수 수록 (p01 — p65)</p>
+              <p style="margin-top: 16px; font-size: 12.5px; color: var(--ink-muted);">
+                각 공약 행을 클릭하면 <strong>① 어떤 것이 문제인가(현황) · ② 어떻게 해결할 것인가(방안) · ③ 해결했을 때 결과물</strong>과 예정 실행 월을 열람할 수 있습니다.
+              </p>
+
+              <div class="sidebar-actions">
+                <button type="button" class="text-action-btn" onclick="expandAllVisible()">현재 목록 모두 펼치기</button>
+                <button type="button" class="text-action-btn" onclick="collapseAllPledges()">모두 접기</button>
+              </div>
+            </aside>
+
+            <div class="pledge-hairline-list" id="pledgeHairlineList">
+              <!-- JS 동적 생성 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- [패널 2] 직선형 점-점 연간 실행 로드맵 (2026.12 ~ 2027.12 · 65개 정책 매핑) -->
+        <div id="panel-roadmap" class="archive-panel">
+          <div class="roadmap-layout">
+            <aside class="pledge-sidebar-summary">
+              <strong>13개월 직선형 점-점 실행 경로</strong>
+              <p>당선 직후인 2026년 12월부터 2027년 12월 임기 만료까지, 65대 정책 전체가 각 월별 실행 단계에 배치되어 있습니다. 각 항목을 클릭하면 상세 해결 방안을 확인할 수 있습니다.</p>
+            </aside>
+
+            <div class="roadmap-timeline" id="roadmapTimeline">
+              <!-- JS 동적 생성 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         섹션 4: 후보단 소개
+         ====================================================================== -->
+    <section id="candidates" class="candidates-section">
+      <div class="editorial-wrap">
+        <div class="section-header-grid reveal">
+          <div class="section-index-col">
+            <span class="meta-label">SECTION 03 · CANDIDATES</span>
+            <h2 class="section-title">후보단 소개</h2>
+          </div>
+          <div>
+            <p class="meta-label meta-label-muted" style="margin-top: 6px;">
+              PRESIDENTIAL &amp; VICE-PRESIDENTIAL CANDIDATES · 48TH HUFS GLOBAL
+            </p>
+          </div>
+        </div>
+
+        <div class="candidates-grid reveal">
+          <div></div>
+          <div class="candidate-pair">
+            <article class="candidate-card">
+              <div class="candidate-role">PRESIDENTIAL CANDIDATE · 정후보</div>
+              <div class="candidate-name-row">
+                <h3 class="candidate-name">이준영</h3>
+                <span class="candidate-dept">기후변화융합학부 23학번</span>
+              </div>
+              <p class="candidate-quote">
+                “변화는 거창한 구호가 아니라, 학우의 불편한 일상을 고치는 끝까지 책임지는 실행에서 시작됩니다.”
+              </p>
+              <ul class="candidate-history">
+                <li>2024학년도 글로벌자유전공 학생회장 역임</li>
+                <li>기후변화융합학부 정조교 실무 및 학사 행정 협의 경험</li>
+              </ul>
+            </article>
+
+            <article class="candidate-card">
+              <div class="candidate-role">VICE-PRESIDENTIAL CANDIDATE · 부후보</div>
+              <div class="candidate-name-row">
+                <h3 class="candidate-name">유지상</h3>
+                <span class="candidate-dept">환경학과 23학번</span>
+              </div>
+              <p class="candidate-quote">
+                “가장 가까운 곳에서 학우 한 분 한 분의 목소리에 귀 기울이며, 다정한 온기로 함께 걷는 동반자가 되겠습니다.”
+              </p>
+              <ul class="candidate-history">
+                <li>자연과학대학 환경학과 학생자치 및 학내 복지 실무 참여</li>
+                <li>캠퍼스 시설·안전·지속가능 환경 인프라 개선 기획</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       5. 에디토리얼 푸터
+       ======================================================================== -->
+  <footer class="editorial-footer">
+    <div class="editorial-wrap">
+      <div class="footer-inner">
+        <div>
+          <span class="meta-label">HANKUK UNIVERSITY OF FOREIGN STUDIES · GLOBAL CAMPUS</span>
+          <div class="footer-brand-title">제48대 총학생회 선거운동본부 「여정」</div>
+          <p class="footer-slogan">언제나 그대와, 당신과 함께하는 여정</p>
+        </div>
+
+        <div class="footer-channels">
+          <div class="channel-links">
+            <a href="#top" onclick="window.open('https://www.instagram.com/hufs_48th_camp_journey?hvrq=MXdndTg5YzZpMG5nMQ==')">공식 인스타그램</a>
+            <a href="#pledges">65대 정책 아카이브</a>
+          </div>
+          <p class="footer-copyright">
+            © 2026 HUFS GLOBAL 48TH STUDENT COUNCIL CAMPAIGN 「여정」. ALL RIGHTS RESERVED.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       마스터 데이터 (2026.12 ~ 2027.12 · 4월 P29 제외 총 65개 정책 p01~p65)
+       ========================================================================== */
+    const DOMAINS = [
+      '전체',
+      '문화 및 행사',
+      '교육 및 학사 제도',
+      '진로 및 취업 지원',
+      '재정 및 예산',
+      '시설 및 환경',
+      '복지 및 생활',
+      '소통 및 투명성',
+      '글로벌 및 대외 교류',
+      '학생사회 및 자치 조직'
+    ];
+
+    const ROADMAP_DATA = [
+      {
+        id: "2026-12",
+        label: "2026. 12월",
+        tag: "당선 직후 · 인수위 및 즉각 세팅",
+        step: "Step 1 · 기반 구축기",
+        isMajor: true,
+        memo: "당선 직후 총학생회 독자 권한으로 즉시 실행 가능한 소통·자치 인프라를 전면 가동해 초기 신뢰와 효능감을 선점합니다.",
+        policies: [
+          {
+            id: "p01",
+            category: "학생사회 및 자치 조직",
+            title: "비대위 체제 공백 극복 및 온전한 학생 주권 회복",
+            problem: "장기간 이어진 비상대책위원회 체제로 인해 학교 본부의 일방 행정에 맞설 공식 학생 대표 구심점이 부재했습니다.",
+            solution: "검증된 실무 역량과 중앙운영위원회·전체학생대표자회의 거버넌스를 즉시 정상 가동해 공식 총학생회 대표권을 복원합니다.",
+            outcome: "멈춰 있던 글로벌캠퍼스의 시계를 다시 움직이고, 학우가 학교 운영의 당당한 주체로 복귀합니다."
+          },
+          {
+            id: "p02",
+            category: "학생사회 및 자치 조직",
+            title: "차장급 실무 인원 공개 모집 및 공정 선발 체계 구축",
+            problem: "사전 내정 중심의 폐쇄적 인선 관행으로 열정과 역량 있는 일반 학우의 학생자치 참여 기회가 차단되어 왔습니다.",
+            solution: "국·부서별 직무 기술서와 선발 기준을 사전 공고한 뒤 일반 재학생 공개 모집 및 공정한 역량 면접을 거쳐 선발합니다.",
+            outcome: "인맥이 아닌 실력과 열정으로 참여하는 열린 총학생회를 구현하고 집행부의 실무 역량을 극대화합니다."
+          },
+          {
+            id: "p03",
+            category: "소통 및 투명성",
+            title: "총학생회 조직 및 자치활동 운영 현황 전면 공개",
+            problem: "총학생회 내부의 국·부서 업무 분장과 담당 실무자를 알기 어려워 일반 학우의 접근과 문의가 제한되었습니다.",
+            solution: "국·부서별 담당 업무, 실무 책임자 및 전체 조직도를 공식 채널에 상시 게시하고 사업 추진 경과를 투명하게 공유합니다.",
+            outcome: "소수만의 조직이 아닌 모든 학우에게 열려 있고 누가 어떤 일을 책임지는지 명확한 총학생회가 정착합니다."
+          },
+          {
+            id: "p04",
+            category: "소통 및 투명성",
+            title: "카카오톡 상시 소통창구 및 72시간 내 답변 체계(SLA)",
+            problem: "건의 사항을 언제든 전달할 창구가 부족하고, 접수 후에도 답변이 지연되어 소통 효능감이 떨어졌습니다.",
+            solution: "카카오톡 24시 전용 채널을 개설하고 접수 후 72시간 이내 최초 답변 제공 원칙(SLA)을 명문화해 이행률을 공개합니다.",
+            outcome: "365일 24시간 의견을 내고 3일 안에 책임 있는 답변과 후속 조치를 받는 쌍방향 소통 체계가 확립됩니다."
+          },
+          {
+            id: "p05",
+            category: "소통 및 투명성",
+            title: "공약 이행 현황 분기별 공개 및 온라인 리더보드 운영",
+            problem: "선거 이후 공약이 실제로 얼마나 이행되고 있는지 학우들이 실시간으로 확인하고 검증할 창구가 없었습니다.",
+            solution: "65대 공약을 세부 과제와 이행 기준으로 분류해 온라인 실시간 리더보드를 구축하고 준비·협의·추진·완료 상태를 공개합니다.",
+            outcome: "임기 내내 공약 이행 경과가 투명하게 중계되어 집행부의 책임감을 높이고 학생회 신뢰를 회복합니다."
+          },
+          {
+            id: "p06",
+            category: "소통 및 투명성",
+            title: "학생 참여형 공약 검증단(공약집행위원회) 구성 및 운영",
+            problem: "총학생회 자체 평가(셀프 검증)만으로는 공약 이행률 발표에 대한 객관성과 공정성을 담보하기 어렵습니다.",
+            solution: "운영 기준을 수립하고 다양한 단과대·학년의 일반 재학생을 공개 모집해 분기별 공약 점검 및 평가 보고서를 배포합니다.",
+            outcome: "일반 학우의 눈높이에서 공약 실천력을 객관적으로 감시·독려하는 학생 주도형 검증 시스템이 확립됩니다."
+          },
+          {
+            id: "p07",
+            category: "복지 및 생활",
+            title: "학생 불편 해결을 위한 전문 TFT 신설",
+            problem: "기존 건의함은 접수 후 현장 확인과 학교 부서 협의가 지연되어 생활·시설 민원이 방치되는 경우가 많았습니다.",
+            solution: "총학생회 직속 불편 처리 전문 TFT를 신설해 [온라인 접수 ➔ 현장 실사 ➔ 담당 부서 협의 ➔ 결과 안내]를 원스톱으로 운영합니다.",
+            outcome: "민원 접수에 그치지 않고 현장 확인부터 해결 결과 통보까지 끝까지 책임지는 실무형 학생자치가 실현됩니다."
+          },
+          {
+            id: "p08",
+            category: "학생사회 및 자치 조직",
+            title: "학생회 정책 아카이브 구축 및 체계적 인수인계 제도화",
+            problem: "임기 교체 시 학교 부서 협의 회의록, 예산 자료, 운영 매뉴얼이 단절되어 차기 학생회가 매번 원점에서 시작했습니다.",
+            solution: "표준 양식 기반 디지털 정책 아카이브를 구축하고 반기별 업데이트 및 차기 집행부 공식 인수인계 절차를 제도화합니다.",
+            outcome: "축적된 대학교섭력과 행정 노하우가 끊기지 않고 계승되는 지속 가능한 학생자치의 기틀이 마련됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-01",
+        label: "2027. 01월",
+        tag: "등심위 총력전 · 연간 예산 및 규정 선점",
+        step: "Step 1 · 기반 구축기",
+        isMajor: false,
+        memo: "1년 중 학교 예산을 움직일 수 있는 등록금심의위원회(등심위) 시즌입니다. 객관적 데이터로 등록금 완화와 복지·시설 예산을 선점합니다.",
+        policies: [
+          {
+            id: "p09",
+            category: "재정 및 예산",
+            title: "등록금심의위원회 대응 체계 강화 및 등록금 부담 완화",
+            problem: "등록금 책정 및 예산 배정 심의 과정에서 학생 측 사전 분석과 의견 수렴이 체계적으로 작동하지 못했습니다.",
+            solution: "등심위 대응 전담 조직을 구성하고 전교생 사전 설문을 바탕으로 등록금 동결·인하 및 학생 복지 예산 증액을 관철합니다.",
+            outcome: "등록금 심의 과정에 학우들의 목소리가 실질 반영되어 경제적 부담을 완화하고 교육 투자를 확대합니다."
+          },
+          {
+            id: "p10",
+            category: "재정 및 예산",
+            title: "송도캠퍼스 재정 부담 검토 및 중앙도서관 리모델링 공개",
+            problem: "송도 미개발 부지 재산세 지출과 약 170억 원 규모 중앙도서관 리모델링 지연 간 연관성 및 일정이 불투명했습니다.",
+            solution: "송도 유지·관리 지출과 도서관 예산 편성·집행 내역을 공식 질의·검증하고 향후 공사 추진 일정을 정기 공개하도록 요구합니다.",
+            outcome: "교비 운용의 투명성이 확보되고 멈춰 선 중앙도서관 리모델링 사업의 재추진 동력을 마련합니다."
+          },
+          {
+            id: "p11",
+            category: "재정 및 예산",
+            title: "활동 기반 장학금 신설 및 실질적 학생 복지 예산 확대",
+            problem: "학생자치 활동에 대한 보상 체계가 미비하고 경제적 취약 학우를 위한 생활 지원·복지 예산이 부족했습니다.",
+            solution: "학생지원장학팀 협의를 통해 기존 생활 복지 예산을 확충하고, 학생회·동아리 기여도 평가 기반 활동 장학금 신설을 추진합니다.",
+            outcome: "공동체에 헌신하는 학우에게 정당한 보상이 주어지고 촘촘한 학생 생활 복지 안전망이 구축됩니다."
+          },
+          {
+            id: "p12",
+            category: "교육 및 학사 제도",
+            title: "교학협의회 상설화를 통한 정기 소통 체계 구축",
+            problem: "학사 현안 발생 시 일회성 건의에 그쳐 학교 본부와 대등하게 논의할 공식 협상 테이블이 부족했습니다.",
+            solution: "총학생회 및 단과대학 차원의 교학협의회를 상설화하고 처장단·본부와의 분기별 정기회의 및 합의 결과 공개를 정례화합니다.",
+            outcome: "학우들의 학사 요구사항이 정기 협상 테이블에서 실질적 제도 개선으로 이어지는 거버넌스 기반이 마련됩니다."
+          },
+          {
+            id: "p13",
+            category: "교육 및 학사 제도",
+            title: "학사구조 개편 시 재학생 의견수렴 절차 명문화",
+            problem: "비대위 시기 등 일방적 학과 통폐합과 구조개편으로 잔여 재학생·복학생의 전공 수강권이 위협받았습니다.",
+            solution: "학제개편 특별위원회를 구성하고 주요 개편 전 사전 설명회·공청회 개최 및 재학생 총투표 결과 반영 절차를 명문화합니다.",
+            outcome: "일방적 밀실 행정과 구조조정을 막고 학우들의 동의 없이는 개편이 불가한 제도적 방어선이 확립됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-02",
+        label: "2027. 02월",
+        tag: "새내기배움터 개편 · 1학기 개강 직전 세팅",
+        step: "Step 1 · 기반 구축기",
+        isMajor: false,
+        memo: "새내기배움터 운영 구조를 혁신해 참가비를 낮추고, 명절 귀향버스와 1학기 수강신청·법률 안전망을 개강 전에 완비합니다.",
+        policies: [
+          {
+            id: "p14",
+            category: "문화 및 행사",
+            title: "새내기배움터 운영 개편 및 연예인 공연 규모 조정",
+            problem: "2박 3일 대형 새터의 높은 참가비(19.5만 원)와 일회성 연예인 섭외비 편중으로 신입생의 경제적 부담이 컸습니다.",
+            solution: "단과대 중심 1박 2일로 운영을 효율화하고 수강신청·멘토링 등 적응 프로그램을 강화하며 공연 예산을 조정해 참가비를 인하합니다.",
+            outcome: "참가비 부담이 대폭 완화되고 신입생들이 실질적인 학교생활 적응과 선후배 교류를 누리는 새터가 정착합니다."
+          },
+          {
+            id: "p15",
+            category: "복지 및 생활",
+            title: "명절 귀향버스 전면 재추진 및 안전 운행 체계 구축",
+            problem: "과거 귀향버스 중단 이후 명절마다 짐을 들고 대중교통을 여러 번 환승해야 하는 지방 거주 학우들의 이동 부담이 컸습니다.",
+            solution: "공개 경쟁 입찰로 안전 검증 업체를 선정하고 권역별 수요조사, 출발 전 차량·기사 안전 점검 및 GPS 실시간 위치 공유를 도입합니다.",
+            outcome: "과거 안전 문제를 완벽 보완한 안전 중심 귀향버스가 부활해 명절 이동권과 생활 복지가 확대됩니다."
+          },
+          {
+            id: "p16",
+            category: "교육 및 학사 제도",
+            title: "수강신청 전 강의계획서 세부 항목 조기 공개",
+            problem: "수강신청 시점까지 과제량, 팀프로젝트 여부, 세부 평가 비율이 비공개되어 합리적인 강의 선택권이 침해되었습니다.",
+            solution: "학사종합지원센터와 협의해 수강신청 최소 1주 전 강의계획서 잠정안 조기 공개 및 필수 항목 사전 기재를 의무화합니다.",
+            outcome: "객관적인 수업 정보를 바탕으로 학우들이 주도적으로 학업 계획을 수립하고 강의를 선택하는 환경이 구축됩니다."
+          },
+          {
+            id: "p17",
+            category: "글로벌 및 대외 교류",
+            title: "전문 법무법인 연계 재학생 법률 상담 지원",
+            problem: "신학기 자취방 전월세 임대차 계약 분쟁이나 아르바이트 근로조건 위반 등 생활 법률 위기 시 전문 조력을 받기 어려웠습니다.",
+            solution: "외부 전문 법무법인과 업무협약(MOU)을 체결해 무료·우대 정기 법률 상담을 운영하고 전월세·근로 안심 가이드를 배포합니다.",
+            outcome: "전세사기·임금체불 등 대학생활의 법적 위험으로부터 학우의 권리를 지키는 든든한 법률 안전망이 구축됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-03",
+        label: "2027. 03월",
+        tag: "1학기 개강 · 일상 체감 인프라 즉시 가동",
+        step: "Step 2 · 1학기 도약기",
+        isMajor: true,
+        memo: "개강 첫날부터 등교 셔틀, 백년관 스터디룸, 제휴 채널, 휴게실 비품 등 학우들이 매일 체감하는 생활·학습 편의를 즉시 가동합니다.",
+        policies: [
+          {
+            id: "p18",
+            category: "시설 및 환경",
+            title: "교내 셔틀버스 운영 개선 및 캠퍼스 이동 편의 확대",
+            problem: "등교 피크타임 정문 출발 셔틀이 만차가 되어 기숙사 정류장 학우들이 탑승하지 못하고 지각하는 병목이 반복되었습니다.",
+            solution: "오전 8:30~9:30 기숙사·학생회관·강의동을 연결하는 단거리 순환 셔틀을 배치하고 증차 및 모바일 실시간 위치 정보를 제공합니다.",
+            outcome: "아침 등교 시간대 기숙사생 탑승 병목이 해소되고 캠퍼스 내 이동 시간과 불편이 획기적으로 줄어듭니다."
+          },
+          {
+            id: "p19",
+            category: "시설 및 환경",
+            title: "백년관 스터디룸 개방 확대 및 실시간 이용정보 제공",
+            problem: "시험 기간에만 제한적으로 개방되어 상시 학습 공간이 부족하고 빈방과 잔여 좌석을 확인하기 불편했습니다.",
+            solution: "학생증 연동 출입·안전 관리 대책을 수립한 뒤 상시·심야 개방을 확대하고 모바일 실시간 예약·잔여 좌석 확인 시스템을 도입합니다.",
+            outcome: "시간과 장소의 제약 없이 언제든 공부할 수 있는 안정적 면학 환경과 스마트 학습 공간 이용이 정착합니다."
+          },
+          {
+            id: "p20",
+            category: "복지 및 생활",
+            title: "학교 전용 제휴 인스타그램 계정 신설",
+            problem: "총학생회 본계정에 학사 공지·행사·제휴가 뒤섞여 학우들이 제휴 혜택과 이용 조건을 한눈에 찾기 어려웠습니다.",
+            solution: "총학생회 산하 학교 전용 제휴 공식 인스타그램 계정을 신설해 식음료·의료·문화·SW 분야별 혜택을 아카이빙하고 실시간 알림을 제공합니다.",
+            outcome: "복지 혜택을 몰라서 누리지 못하는 일이 없도록 언제든 찾아볼 수 있는 통합 제휴 플랫폼이 구축됩니다."
+          },
+          {
+            id: "p21",
+            category: "복지 및 생활",
+            title: "소프트웨어 및 의료·보건 제휴 확대",
+            problem: "전공 과제·실무용 추가 소프트웨어와 캠퍼스 인근 병의원·약국 등 일상 건강관리 제휴 확대 수요가 높았습니다.",
+            solution: "재학생 수요조사를 바탕으로 전공 필수 SW 라이선스 할인 및 인근 병원·약국 진료·건강검진 학생 할인 제휴를 체결합니다.",
+            outcome: "학업용 소프트웨어 구매 비용 부담을 낮추고 캠퍼스 인근 의료·보건 복지 접근성이 대폭 향상됩니다."
+          },
+          {
+            id: "p22",
+            category: "복지 및 생활",
+            title: "학생 휴게실 노후 비품 교체 및 필수 비품 상시 배치",
+            problem: "단과대·건물별 학생 휴게실의 가구·전자제품이 노후화되고 상비약·충전기 등 생활 필수 소모품이 부족했습니다.",
+            solution: "휴게실 시설·비품을 전수 점검해 노후 비품 교체를 건의하고 상비약·위생용품·충전기 상시 배치 및 정기 관리 체계를 구축합니다.",
+            outcome: "공강 시간이나 수업 전후에 누구나 쾌적하고 편리하게 머물며 쉴 수 있는 학생 휴게 공간이 완성됩니다."
+          },
+          {
+            id: "p23",
+            category: "진로 및 취업 지원",
+            title: "단과대별 맞춤형 교외 장학정보 제공",
+            problem: "다양한 외부 장학재단 모집 공고가 여러 경로에 분산되어 있어 지원 자격을 갖추고도 신청 시기를 놓치는 사례가 많았습니다.",
+            solution: "학생지원장학팀·장학재단 공고를 수집해 전공·학년·성적·소득 기준별로 분류하고 공식 SNS 통합 채널로 정기 큐레이션합니다.",
+            outcome: "학우들이 본인에게 맞는 교외 장학금 기회를 놓치지 않고 신청해 실질적인 등록금·생활비 부담을 덜 수 있습니다."
+          },
+          {
+            id: "p24",
+            category: "교육 및 학사 제도",
+            title: "예비군 훈련 참여 학우의 학습권 보장 강화",
+            problem: "법률상 의무인 예비군 훈련 참여로 인해 출석 불이익을 받거나 결강 수업의 학습자료가 누락되는 피해가 발생했습니다.",
+            solution: "출석 인정 및 불이익 방지 규정 준수를 요구하고, 강의자료·녹화본 제공 협의 및 총학 직속 불이익 전담 신고 창구를 운영합니다.",
+            outcome: "법적으로 보장된 예비군 학우들의 출석과 성적·학습권이 실제 수업 현장에서 100% 보호받습니다."
+          },
+          {
+            id: "p25",
+            category: "복지 및 생활",
+            title: "예비군 학우 간식 지원",
+            problem: "이른 아침부터 장시간 예비군 훈련에 참여하는 학우들을 위한 현장 편의와 격려 지원이 부족했습니다.",
+            solution: "학기별 훈련 일정과 참여 인원을 사전 파악해 복지 예산 및 제휴를 통해 훈련 당일 출발 집결지에서 맞춤형 간식·음료를 배부합니다.",
+            outcome: "국방의 의무를 다하는 예비군 학우들의 노고에 보답하는 든든한 체감형 생활 복지가 실현됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-04",
+        label: "2027. 04월",
+        tag: "1분기 결산 · 축제 준비 및 학사 제도 협의",
+        step: "Step 2 · 1학기 도약기",
+        isMajor: false,
+        memo: "첫 분기 재정과 공약 이행률을 투명하게 검증받고, 5월 대동제 공개 기획과 핵심 학사제도 개편 협의를 본격화합니다.",
+        policies: [
+          {
+            id: "p26",
+            category: "재정 및 예산",
+            title: "총학생회비 사용 내역 정기 공개 및 재정 투명성 강화",
+            problem: "학기 말 요약 결산만으로는 학생회비 집행 과정과 세부 지출 영수증을 실시간으로 확인하기 어려웠습니다.",
+            solution: "예산 편성과 세부 지출 증빙자료를 전수 데이터화하고 공식 인스타그램 및 모바일 재정 현황표를 통해 분기별로 공고합니다.",
+            outcome: "단 1원의 의혹도 없는 투명한 회계 운영으로 학생자치기구에 대한 학우들의 신뢰를 확고히 다집니다."
+          },
+          {
+            id: "p27",
+            category: "소통 및 투명성",
+            title: "중앙감사위원회 감사 결과 및 학생회비 집행 내역 공개",
+            problem: "감사 절차와 지적 사항에 대한 후속 개선 현황이 일반 학우들에게 충분히 공유되지 못했습니다.",
+            solution: "중앙감사위원회의 독립적 정기 감사에 성실히 수감하고 감사 결과 보고서와 개선 조치를 투명하게 전면 공고합니다.",
+            outcome: "객관적인 재정 감시와 공개가 정례화되어 학우들의 알 권리를 보장하고 자치 신뢰도를 높입니다."
+          },
+          {
+            id: "p28",
+            category: "문화 및 행사",
+            title: "재학생 참여형 축제 기획·운영팀 공개 모집",
+            problem: "총학생회 소수 인원 중심의 행사 운영으로 기획 다양성과 대규모 인파 안전·동선 관리 인력이 부족했습니다.",
+            solution: "봄·가을 축제 기획, 홍보 콘텐츠 제작, 부스 운영 및 현장 안전 진행을 함께할 일반 재학생 전담팀을 공개 모집합니다.",
+            outcome: "현장 안전 관리가 체계화되고 학우들이 관람객을 넘어 직접 축제를 만들어가는 참여형 문화가 확립됩니다."
+          },
+          {
+            id: "p29",
+            category: "교육 및 학사 제도",
+            title: "융합인재대학 맞춤형 학사제도 개선",
+            problem: "융인대의 높은 졸업 이수학점과 불명확한 전공 이수 체계로 학업 및 진로 설계에 혼선이 컸습니다.",
+            solution: "재학생 실태조사를 실시하고 융인대 특별 교학협의회를 발족해 전공 세부 이수 체계 명확화 및 졸업요건 합리화를 건의합니다.",
+            outcome: "융인대 학우들의 과도한 학점 부담이 해소되고 명확한 교육과정 아래 안정적인 진로 설계가 가능해집니다."
+          },
+          {
+            id: "p30",
+            category: "교육 및 학사 제도",
+            title: "편입생 전적대 학점 인정 기준 완화 및 학업 부담 개선",
+            problem: "제한된 4학기 내 졸업을 해야 하는 편입생이 전적대 전공 학점을 폭넓게 인정받지 못해 과도한 이수 부담을 겪었습니다.",
+            solution: "전적대 동일·유사 전공 학점 인정 심사 완화, 전필·전기 대체 인정 확대 및 첫 학기 수강신청 우선권·별도 여석을 협의합니다.",
+            outcome: "불필요한 중복 이수 부담이 줄어들고 편입생의 학사 형평성과 안정적인 전공 이수가 보장됩니다."
+          },
+          {
+            id: "p31",
+            category: "교육 및 학사 제도",
+            title: "외국어 인증시험 교양 학점 인정 제도 확대",
+            problem: "외대 특성상 공인 외국어 시험 응시율이 높음에도 성적이 교양 학점으로 인정되지 못해 학업·취업 병행 부담이 컸습니다.",
+            solution: "타 대학 유사 제도를 분석해 교무처 협의를 통해 FLEX·TOEIC·OPIc 등 일정 기준 이상 성적의 교양 1~2학점 인정을 건의합니다.",
+            outcome: "자기주도적 외국어 학습 동기가 강화되고 학우들의 학업 및 취업 준비 효율성이 크게 높아집니다."
+          },
+          {
+            id: "p32",
+            category: "학생사회 및 자치 조직",
+            title: "총학생회·단과대학·학과 학생회 간 정기 실무 간담회",
+            problem: "일선 단과대·학과 학생회가 행사 기획, 시설 대관, 예산 집행에서 겪는 행정 고충을 지원받을 공식 창구가 부족했습니다.",
+            solution: "단과대·학과 학생회장단 정기 실무 간담회를 상설화하고 공통 요구사항 본부 대리 교섭 및 실무 운영 매뉴얼을 공유합니다.",
+            outcome: "모든 단위 자치기구가 고립되지 않고 총학생회와 유기적으로 협력·성장하는 연대 체계가 구축됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-05",
+        label: "2027. 05월",
+        tag: "봄 대동제 스케일업 · 창업·에코 캠퍼스",
+        step: "Step 2 · 1학기 도약기",
+        isMajor: false,
+        memo: "새터 절감 예산과 외부 스폰서를 대동제에 투입해 부스비를 낮추고, 창업 플리마켓과 동문 멘토링으로 캠퍼스 활력을 극대화합니다.",
+        policies: [
+          {
+            id: "p33",
+            category: "문화 및 행사",
+            title: "대동제 규모 확대 및 외부 후원 유치를 통한 부스비 인하",
+            problem: "축제 예산 부족과 높은 부스비로 인해 단과대·학과·동아리의 축제 참여 문턱이 높았습니다.",
+            solution: "새내기배움터 예산 절감분 우선 배분과 기업·지역 업체 외부 후원 유치를 연계해 축제 부스 운영비를 대폭 인하하고 체험 콘텐츠를 늘립니다.",
+            outcome: "추가 학생회비 인상 없이 무대 퀄리티가 높아지고 학생 자치기구의 부스비 부담이 줄어든 대동제를 구현합니다."
+          },
+          {
+            id: "p34",
+            category: "복지 및 생활",
+            title: "지속가능한 캠퍼스 문화 정착",
+            problem: "교내 카페와 대동제 등 대규모 행사에서 발생하는 일회용품과 분리배출 미흡으로 캠퍼스 환경 부담이 가중되었습니다.",
+            solution: "교내 카페 텀블러 할인 확대, 대동제 다회용기 도입, 주요 건물 분리배출 시설 정비 및 참여형 에코 챌린지를 정례 운영합니다.",
+            outcome: "구성원의 일상적 실천이 모이는 친환경 에코 캠퍼스 문화와 쾌적한 학내 환경이 정착합니다."
+          },
+          {
+            id: "p35",
+            category: "복지 및 생활",
+            title: "학내 창업 활동 플리마켓 연 1회 이상 개최",
+            problem: "창업 동아리 및 개인 창작자가 독창적인 아이템을 보유하고도 초기 판로와 홍보 기회가 부족했습니다.",
+            solution: "창업교육센터·학생지원팀과 협의해 교내 플리마켓 공간과 행정 지원을 확보하고 참가 팀 공개 모집을 통해 정기 개최합니다.",
+            outcome: "예비 창업가 학우들에게 실전 판매·홍보 무대를 제공하고 활기찬 캠퍼스 창작 문화를 조성합니다."
+          },
+          {
+            id: "p36",
+            category: "진로 및 취업 지원",
+            title: "신설학부 맞춤형 취업 특강 및 비교과 프로그램 확대",
+            problem: "기후변화융합학부 등 신설학부는 졸업생 진출 사례가 부족해 전공별 취업 정보와 실무 탐색 기회가 적었습니다.",
+            solution: "신설학부 진로 수요조사를 기반으로 산업별 현직자 특강, 포트폴리오 비교과 프로그램 및 전공 연계 현장실습처를 발굴합니다.",
+            outcome: "신설학부 재학생들의 진로 탐색 공백을 메우고 전공 특성에 맞춘 체계적 취업 준비 트랙을 구축합니다."
+          },
+          {
+            id: "p37",
+            category: "진로 및 취업 지원",
+            title: "글로벌캠퍼스 졸업생-재학생 연계 멘토링(어소시에이트)",
+            problem: "서울캠퍼스에 비해 동문 네트워크 연계가 약해 재학생이 현직 선배의 생생한 직무 조언을 얻기 어려웠습니다.",
+            solution: "총괄지원팀·진로취업지원센터와 협력해 동문 멘토 DB를 구축하고 산업·직무별 1:1 멘토링 및 커피챗을 정례화합니다.",
+            outcome: "선후배 간 지속 가능한 진로 네트워크가 형성되어 재학생의 직무 이해도와 취업 경쟁력이 대폭 상승합니다."
+          }
+        ]
+      },
+      {
+        id: "2027-06",
+        label: "2027. 06월",
+        tag: "1학기 마무리 · 하계방학 공사 설계 확정",
+        step: "Step 2 · 1학기 도약기",
+        isMajor: false,
+        memo: "기말고사·성적 정정 기간에 맞춰 이의제기 72시간 답변제를 안착시키고, 하계방학 시설 공사와 전임교원·해외연수 안건을 확정합니다.",
+        policies: [
+          {
+            id: "p38",
+            category: "교육 및 학사 제도",
+            title: "학사 이의제기 시스템 개선 및 72시간 이내 답변 체계",
+            problem: "성적 정정 및 학사 행정 이의제기 과정에서 답변이 지연되어 정해진 기간 안에 문제를 해결하기 어려웠습니다.",
+            solution: "학사정보시스템 내 공식 이의제기 절차를 개선하고 접수 후 72시간 이내 최초 답변 기준(SLA) 및 진행 현황 확인 체계를 도입합니다.",
+            outcome: "정당한 문제 제기가 묵살되지 않고 3일 이내 신속하고 책임 있게 응답받는 학사 행정이 구현됩니다."
+          },
+          {
+            id: "p39",
+            category: "시설 및 환경",
+            title: "노후 실습기자재 교체 및 우선순위 공개",
+            problem: "이공계·SW 학과의 실습 장비 노후화가 심각하나 교체 기준과 예산 배분 일정이 불투명했습니다.",
+            solution: "사용 연한·고장 빈도 전수 조사 및 학생 의견·투표를 반영해 교체 우선순위를 공정 산정하고 예산과 추진 일정을 정기 공개합니다.",
+            outcome: "특정 학과 쏠림 없는 공정한 기준의 단계적 장비 교체로 안전하고 수준 높은 전공 실습 환경을 보장합니다."
+          },
+          {
+            id: "p40",
+            category: "교육 및 학사 제도",
+            title: "전임교원 확충을 통한 전공 수강난 해소",
+            problem: "이공계·특수외국어 비중이 높음에도 전임교원 부족(서울캠 대비 102명 격차)으로 필수 과목 폐강 및 수강난이 반복되었습니다.",
+            solution: "계열별 법정 교원 기준과 폐강률을 정밀 조사해 교학협의회·대학평의원회에 상정하고 이공·신설·특수외국어 교원 추가 임용을 관철합니다.",
+            outcome: "만성적인 전공 수강신청 대란이 완화되고 캠퍼스 간 교육 여건의 형평성을 실질적으로 회복합니다."
+          },
+          {
+            id: "p41",
+            category: "교육 및 학사 제도",
+            title: "교환학생 및 해외연수 학점 인정 절차 개선",
+            problem: "파견 후 귀국 시 복잡한 학점 인정 기준과 행정 지연으로 학업 및 졸업 계획 수립에 차질이 발생했습니다.",
+            solution: "국제교류·학사 부서 협의를 통해 전공·교양 학점 인정 통합 가이드라인을 마련하고 출국 전 이수 예정 과목 사전 심사제를 확대합니다.",
+            outcome: "해외 파견 전 학점 인정 여부를 미리 확정해 불확실성 없이 해외 학습 경험에 온전히 집중할 수 있습니다."
+          },
+          {
+            id: "p42",
+            category: "재정 및 예산",
+            title: "교환학생 및 해외연수 프로그램 파견 비용 부담 완화",
+            problem: "고물가·고환율과 프로그램 참가비·행정비용 부담으로 해외 학습 기회를 포기하는 학우들이 발생했습니다.",
+            solution: "프로그램별 비용 항목을 분석해 조정 가능한 부대비용 절감을 협의하고 교내외 해외연수 장학금 및 파견 지원금 확대를 건의합니다.",
+            outcome: "경제적 여건에 따른 해외 학습 기회의 격차를 줄이고 더 많은 학우들의 글로벌 역량 강화를 지원합니다."
+          },
+          {
+            id: "p43",
+            category: "소통 및 투명성",
+            title: "대학평의원회 사전 의견수렴 및 심의 결과 공유 강화",
+            problem: "대학 발전계획·학칙 등 주요 대학 운영 사안을 심의하는 대학평의원회 안건과 결과가 학우들에게 공유되지 못했습니다.",
+            solution: "회의 전 주요 학생 관련 안건을 사전 검토·설문하고 학생 평의원 연계 질의 전달 후 회의 결과와 후속 조치를 투명 공유합니다.",
+            outcome: "대학 최고 심의기구 의사결정 과정에서 학생 대표권이 실질적으로 작동하는 거버넌스가 실현됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-07",
+        label: "2027. 07월",
+        tag: "하계방학 집중 시공 · 농활 및 상반기 결산",
+        step: "Step 3 · 하계 시공기",
+        isMajor: true,
+        memo: "수업이 없는 하계방학을 활용해 자연대 실험실·어문관 공실 등 물리적 시설 개보수를 집중 시공하고, 하계 농활과 상반기 결산을 진행합니다.",
+        policies: [
+          {
+            id: "p44",
+            category: "학생사회 및 자치 조직",
+            title: "총학생회 주관 농민학생연대활동(농활) 재개",
+            problem: "개인주의 확산 속에 농촌 사회와의 연대와 학우 간 공동체 의식을 함양할 학생사회 대표 연대 활동이 단절되었습니다.",
+            solution: "지자체·농민단체와 협력 체계를 구축하고 사전 안전교육·보험을 완비한 뒤 일반 재학생 공개 모집을 통해 하계 농활을 재개합니다.",
+            outcome: "지역사회와의 연대를 실천하고 학우들이 함께 땀 흘리며 공동체 유대감을 키우는 건강한 학생 문화가 부활합니다."
+          },
+          {
+            id: "p45",
+            category: "시설 및 환경",
+            title: "자연과학대학 노후 시설 개선 및 실험실 안전 강화",
+            problem: "자연대 건물 노후화와 실험실 환기·방재 설비 미비로 학우들의 학습권 침해 및 실험 안전사고 우려가 컸습니다.",
+            solution: "자연대 학생회와 합동으로 노후 시설과 환기·방재 설비를 전수 점검하고 안전 위험도가 높은 시설부터 우선 개보수 예산을 집행합니다.",
+            outcome: "잠재적 실험실 안전사고를 원천 예방하고 학우들이 안전한 환경에서 실험과 연구에 몰두할 수 있습니다."
+          },
+          {
+            id: "p46",
+            category: "시설 및 환경",
+            title: "어문관 등 유휴공간 활용 및 엘리베이터 설치 추진",
+            problem: "학사구조 개편으로 발생한 어문관 공실이 방치되고 고층 이동을 위한 승강기가 부재해 이동 불편이 컸습니다.",
+            solution: "어문관 등 공실 현황을 전수 조사해 학생 자치공간·스터디룸으로 전환하고 엘리베이터 설치의 구조적 타당성과 예산을 추진합니다.",
+            outcome: "방치되던 유휴 공간의 학생 복지 공간 전환과 배리어프리 이동권이 확보된 쾌적한 건물 환경이 조성됩니다."
+          },
+          {
+            id: "p47",
+            category: "소통 및 투명성",
+            title: "학우 건의사항의 분기별 핵심 의제 반영",
+            problem: "연초 계획된 고정 사업만 반복하느라 학기 중 새롭게 부상한 학우들의 핵심 불만을 놓치는 경우가 있었습니다.",
+            solution: "상시 소통창구와 간담회 민원 데이터를 분기별로 집계해 최다 빈출·시급 현안을 총학생회 분기 중점 사업에 즉시 반영합니다.",
+            outcome: "학우들이 가장 많이 외친 불편이 곧바로 총학생회의 최우선 사업으로 해결되는 체감형 효능감을 선사합니다."
+          }
+        ]
+      },
+      {
+        id: "2027-08",
+        label: "2027. 08월",
+        tag: "안전·보행·환경 정비 완료 · 2학기 대비",
+        step: "Step 3 · 하계 시공기",
+        isMajor: false,
+        memo: "2학기 개강 전 주차·보행 안전펜스, 교내외 방범 CCTV, 가을 은행나무 수거망과 명수당 환경 정비를 마치고 정책 아카이브를 중간 점검합니다.",
+        policies: [
+          {
+            id: "p48",
+            category: "시설 및 환경",
+            title: "인문경상관 등 주요 혼잡 구역 보행환경 개선",
+            problem: "인경관·교양관·후생관 일대 인도와 차도가 명확히 분리되지 않아 차량 접촉 사고와 보행 위험이 상존했습니다.",
+            solution: "보행 위험 구역을 실사해 인도-차도 분리 안전펜스를 설치하고 횡단보도 및 운전자 시야 확보 교통안전시설을 정비합니다.",
+            outcome: "학우들이 캠퍼스 주요 통행로를 차량 충돌 위험 없이 안심하고 걸을 수 있는 보행자 중심 환경이 조성됩니다."
+          },
+          {
+            id: "p49",
+            category: "시설 및 환경",
+            title: "어문관·인문경상관 일대 주차환경 개선",
+            problem: "주차 공간 부족과 진출입로·횡단보도 앞 불법 주정차로 차량 통행 정체 및 보행자 안전 위협이 발생했습니다.",
+            solution: "상습 혼잡 구역 실사 후 기존 주차 구획을 재정비하고 활용 가능 공간을 확보하며 진출입로 주정차 관리·안내를 강화합니다.",
+            outcome: "자차 통학 학우들의 주차 편의가 개선되고 캠퍼스 내 안전하고 원활한 교통 흐름이 확립됩니다."
+          },
+          {
+            id: "p50",
+            category: "시설 및 환경",
+            title: "교내외 방범 사각지대 개선 및 안전 CCTV 확충",
+            problem: "야간 시간대 캠퍼스 외곽 보행로와 모현읍 교외 자취촌 통학로의 가로등·방범 CCTV가 부족했습니다.",
+            solution: "야간 통행로 조도와 사각지대를 점검해 교내는 시설관리팀, 교외 자취촌은 용인시청 협의로 CCTV와 가로등을 추가 설치합니다.",
+            outcome: "늦은 밤 귀가하는 학우들의 치안 불안이 해소된 교내외 무결점 안심 귀갓길이 완성됩니다."
+          },
+          {
+            id: "p51",
+            category: "복지 및 생활",
+            title: "학교 및 용인시 협의를 통한 교외 방범 CCTV 확충",
+            problem: "모현읍 자취촌 및 주요 교외 통학 구간은 대학 단독으로 시설 설치가 어려워 지자체 협력이 필수적이었습니다.",
+            solution: "야간 안전 취약 구역 실사 지도를 바탕으로 대학 본부와 용인시청 관계 부서 합동 협의를 추진해 방범 인프라를 단계 확충합니다.",
+            outcome: "지자체와의 실질적 협력을 이끌어내어 자취촌과 통학로 전반의 야간 보행 안전망을 강화합니다."
+          },
+          {
+            id: "p52",
+            category: "시설 및 환경",
+            title: "가을 은행나무 열매 악취 방지를 위한 수거망 설치",
+            problem: "매년 가을 주요 보행로 은행나무에서 떨어지는 열매로 인한 심한 악취와 보행 오염·미끄럼 사고가 반복되었습니다.",
+            solution: "낙과 피해 구역을 전수 조사해 가을 낙과 시즌 전 주요 보행로에 은행나무 열매 수거망을 선제 설치하고 주기적으로 수거합니다.",
+            outcome: "매년 반복되던 가을철 악취와 보행 불쾌감이 사라진 쾌적하고 깨끗한 가을 캠퍼스 길이 조성됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-09",
+        label: "2027. 09월",
+        tag: "2학기 개강 · 가을 축제 부활 및 진로 연계",
+        step: "Step 4 · 결실·계승기",
+        isMajor: true,
+        memo: "2학기 개강과 함께 왕산체전 결승과 결합한 가을 축제를 부활시키고, 마이크로전공 공식 증빙과 유학생 교류전을 본격 가동합니다.",
+        policies: [
+          {
+            id: "p53",
+            category: "문화 및 행사",
+            title: "가을 문화축제 신설 및 왕산체전 결승 연계",
+            problem: "대규모 문화행사가 1학기에만 편중되어 2학기 즐길 거리가 부족하고 왕산체전 일반 학우 관람률이 저조했습니다.",
+            solution: "왕산체전 결승 경기를 저녁 시간대로 편성하고 승부 예측 이벤트, 체험 부스, 동아리 공연, 버스킹을 결합한 가을 축제를 신설합니다.",
+            outcome: "추가 예산 부담을 최소화하면서도 체육과 문화가 어우러지는 글로벌캠퍼스의 새로운 가을 대표 축제가 정착합니다."
+          },
+          {
+            id: "p54",
+            category: "진로 및 취업 지원",
+            title: "마이크로전공 이수증 발급 및 취업활동 연계 지원",
+            problem: "시범 시행 중인 마이크로전공 이수 사실이 공식 증명서에 표기되지 않아 취업 포트폴리오 활용도가 낮았습니다.",
+            solution: "학사종합지원센터와 협의해 공식 이수증 발급 및 성적·졸업증명서 명기를 추진하고 진로상담·현장실습 매칭에 연계합니다.",
+            outcome: "융복합 다전공 역량을 공식 서류로 객관적으로 입증해 취업 경쟁력과 진로 설계 효율을 높입니다."
+          },
+          {
+            id: "p55",
+            category: "글로벌 및 대외 교류",
+            title: "유학생 자치기구(IOC) 연계 소통 강화 및 글로벌 교류 확대",
+            problem: "언어와 정보 시스템 장벽으로 외국인 유학생들이 학사·장학·행사 정보에서 소외되고 내·외국인 교류가 부족했습니다.",
+            solution: "유학생 자치기구(IOC) 정기 간담회를 상설화하고 주요 공지의 다국어 번역 지원 및 내·외국인 합동 글로벌 문화교류를 기획합니다.",
+            outcome: "국적과 언어에 관계없이 모든 학우가 필요한 정보를 공유하고 함께 어울리는 진정한 글로벌 캠퍼스를 구현합니다."
+          },
+          {
+            id: "p56",
+            category: "문화 및 행사",
+            title: "학우 수요 기반 분기별 맞춤형 팝업 행사 운영",
+            problem: "정기적으로 반복되는 고정 행사 외에 학우들이 계절과 학사 주기에 맞춰 원하는 색다른 소규모 이벤트가 부족했습니다.",
+            solution: "상시 의견 수렴과 분기별 선호도 조사를 거쳐 예산·공간에 맞춘 맞춤형 팝업 행사를 기획하고 운영 결과를 공개합니다.",
+            outcome: "사계절 내내 학우들의 아이디어가 실제 캠퍼스 이벤트로 실현되어 일상 속 새로운 즐거움을 선사합니다."
+          }
+        ]
+      },
+      {
+        id: "2027-10",
+        label: "2027. 10월",
+        tag: "대학 연합 교류 · 명수당 보호 · 공간 혁신",
+        step: "Step 4 · 결실·계승기",
+        isMajor: false,
+        memo: "단풍철 명수당 외부인 침입을 차단해 학습권을 지키고, 용인·수원권 대학 연합 학술제와 교내 피트니스 존·캠퍼스 브랜딩을 완성합니다.",
+        policies: [
+          {
+            id: "p57",
+            category: "글로벌 및 대외 교류",
+            title: "용인·수원권 대학 연합 학술제 및 교육 교류 확대",
+            problem: "캠퍼스 지리적 특성으로 인접 대학 학생들과 전공·학술 성과를 공유할 교육·학술 네트워크가 부족했습니다.",
+            solution: "단국대·명지대·경희대·강남대·용인대 학생자치기구와 교류 협의체를 구성해 연합 스터디·세미나·대학 연합 학술제를 개최합니다.",
+            outcome: "전공의 경계를 넘어 인근 대학 인재들과 학술적으로 교류하고 폭넓은 대외 네트워크를 형성합니다."
+          },
+          {
+            id: "p58",
+            category: "문화 및 행사",
+            title: "용인·수원권 인근 대학 연합 교류 네트워크 구축",
+            problem: "모현읍 교외 입지로 인한 문화적 고립감을 해소할 인근 대학 간 친선 문화·스포츠 교류 기회가 적었습니다.",
+            solution: "인근 대학 총학생회와 협력해 축제 동아리 초청 공연, 친선 스포츠전, 용인·수원권 지역 명소 연계 체험 프로그램을 추진합니다.",
+            outcome: "캠퍼스의 물리적 경계를 넘어 다양한 문화 경험과 대학 간 지속 가능한 연대 네트워크를 구축합니다."
+          },
+          {
+            id: "p59",
+            category: "시설 및 환경",
+            title: "명수당 환경 개선 및 외부 방문객 관리 강화",
+            problem: "가을 단풍철 외부 행락객·상업 출사객의 소음·쓰레기 투기 및 백년관·교양관 학습동 화장실 무단 침입이 반복되었습니다.",
+            solution: "성수기·중간고사 기간 주요 건물 학생증 출입 관리를 강화하고 무단 상업 촬영·취식 금지 안내판 설치 및 주말 클린 캠페인을 가동합니다.",
+            outcome: "외부인의 무분별한 이용으로부터 학우들의 학습권과 안전을 지키고 쾌적한 명수당 휴식 공간을 사수합니다."
+          },
+          {
+            id: "p60",
+            category: "시설 및 환경",
+            title: "학우 건강 증진을 위한 교내 학생 피트니스 존 조성",
+            problem: "교외 입지 특성상 학우들이 공강 시간이나 일과 후에 비용·이동 부담 없이 이용할 교내 운동 공간이 부족했습니다.",
+            solution: "운동시설 수요조사 후 기존 체육시설 및 유휴공간을 활용해 기본 운동기구와 안전설비를 갖춘 재학생 전용 피트니스 존을 조성합니다.",
+            outcome: "학우들이 일상 속에서 부담 없이 운동하고 체력을 관리할 수 있는 실질적인 건강 복지 공간이 탄생합니다."
+          },
+          {
+            id: "p61",
+            category: "학생사회 및 자치 조직",
+            title: "재학생 참여형 글로벌캠퍼스 브랜딩 팀 운영",
+            problem: "글로벌캠퍼스의 잠재력과 특성화 강점에 비해 재학생 시각의 독자적 콘텐츠와 캠퍼스 브랜딩 홍보가 미흡했습니다.",
+            solution: "디자인·마케팅·영상 관심 재학생을 공개 모집해 브랜딩 팀을 구성하고 캠퍼스 특화 SNS 콘텐츠, 테마 굿즈 및 홍보 캠페인을 전개합니다.",
+            outcome: "학우들이 직접 캠퍼스의 가치를 발굴하고 알리는 활동을 통해 글로벌캠퍼스에 대한 자긍심과 소속감을 높입니다."
+          }
+        ]
+      },
+      {
+        id: "2027-11",
+        label: "2027. 11월",
+        tag: "중장기 건축 의결 · 취업·인턴십 완결",
+        step: "Step 4 · 결실·계승기",
+        isMajor: false,
+        memo: "도서관·공학관·노천극장·유휴부지 등 대규모 건축·공간 인프라의 중장기 계획 및 본예산 반영을 확정하고 동계 현장실습을 연결합니다.",
+        policies: [
+          {
+            id: "p62",
+            category: "시설 및 환경",
+            title: "공학관 시설 개선 및 중앙도서관 리모델링 정상화 추진",
+            problem: "노후화된 공학관 교육·이동 환경 개선이 시급하며 중앙도서관 리모델링 사업이 장기간 표류해 왔습니다.",
+            solution: "도서관 지연 사유·예산·향후 일정을 공식 공개하도록 관철하고 공학관 엘리베이터 설치 타당성 및 내부 노후 공간 정비를 추진합니다.",
+            outcome: "멈춰 선 중앙도서관 리모델링의 정상 추진 로드맵을 확보하고 공학관의 학습·이동 편의를 실질적으로 개선합니다."
+          },
+          {
+            id: "p63",
+            category: "시설 및 환경",
+            title: "노천극장 무대 전면 개보수 및 전천후 문화공간 조성",
+            problem: "2005년 완공된 노천극장의 무대 방부목 노후화와 지붕 부재로 안전 문제 및 우천 시 대형 공연 운영 한계가 컸습니다.",
+            solution: "무대 바닥 정밀 안전진단 및 긴급 개보수 예산을 편성하고, 무대 뒤부터 객석 전체를 덮는 지붕 확장을 학교 중장기 발전계획에 반영합니다.",
+            outcome: "날씨에 구애받지 않고 대형 축제와 외부 공연을 유치할 수 있는 글로벌캠퍼스 대표 문화 랜드마크 기반을 마련합니다."
+          },
+          {
+            id: "p64",
+            category: "소통 및 투명성",
+            title: "캠퍼스 유휴부지 활용 과정의 학생 의견수렴 제도화",
+            problem: "구 영어마을 예정부지 등 장기 방치 유휴부지의 개발·활용 계획 수립 시 학생들의 의사가 배제될 우려가 컸습니다.",
+            solution: "유휴부지 관리 현황을 파악해 전교생 설문조사와 공청회를 개최하고 협의 과정에 학생 대표 참여 체계를 제도화합니다.",
+            outcome: "캠퍼스 공간의 미래를 결정하는 과정에 재학생의 실질적인 복지·교육 수요가 반영되는 구조가 확립됩니다."
+          },
+          {
+            id: "p65",
+            category: "글로벌 및 대외 교류",
+            title: "글로벌캠퍼스 권익 강화를 위한 대학 본부·학생 정기 간담회",
+            problem: "이원화 캠퍼스 구조 속에서 교육·복지시설 및 예산 배분이 편중되어 글로벌캠퍼스의 구조적 소외가 누적되었습니다.",
+            solution: "단과대 학생회장단과 현안을 취합해 대학 본부·처장단과 정기 간담회를 운영하고 캠퍼스 형평성 개선 및 합의 이행을 공개합니다.",
+            outcome: "글로벌캠퍼스의 특성과 학우들의 요구가 대학 최고 의사결정에 존중받는 공식 권익 협의 창구가 확립됩니다."
+          }
+        ]
+      },
+      {
+        id: "2027-12",
+        label: "2027. 12월",
+        tag: "임기 최종 결산 · 차기 총학생회 공식 계승",
+        step: "Step 4 · 결실·계승기",
+        isMajor: true,
+        memo: "1년간 추진한 전체 65대 정책의 최종 이행률과 연간 재정 결산을 투명하게 공개하고, 축적된 모든 협의 자산과 정책 데이터를 차기 집행부에 공식 계승합니다.",
+        policies: []
+      }
+    ];
+
+    /* 65개 정책 전체 배열 평탄화 (p01 ~ p65 정확히 65개) */
+    const ALL_65_POLICIES = ROADMAP_DATA.flatMap(month =>
+      month.policies.map(policy => ({
+        ...policy,
+        monthId: month.id,
+        monthLabel: month.label
+      }))
+    );
+
+    /* ==========================================================================
+       상태 관리 및 렌더링 로직
+       ========================================================================== */
+    let activeDomain = '전체';
+    let searchKeyword = '';
+    let openPledgeIds = new Set(['p01', 'p10', 'p13']);
+    let openRoadmapPolicyIds = new Set();
+
+    function filterPolicyItem(item) {
+      const matchDomain = activeDomain === '전체' || item.category === activeDomain;
+      if (!matchDomain) return false;
+      if (!searchKeyword) return true;
+      const haystack = `${item.id} ${item.title} ${item.problem} ${item.solution} ${item.outcome} ${item.category} ${item.monthLabel}`.toLowerCase();
+      return haystack.includes(searchKeyword);
+    }
+
+    function renderDomainFilters() {
+      const strip = document.getElementById('domainFilterStrip');
+      strip.innerHTML = DOMAINS.map(domain => {
+        const count = domain === '전체'
+          ? ALL_65_POLICIES.length
+          : ALL_65_POLICIES.filter(p => p.category === domain).length;
+        const isActive = activeDomain === domain;
+        return `
+          <button
+            type="button"
+            class="domain-filter-btn ${isActive ? 'active' : ''}"
+            onclick="selectDomain('${domain}')"
+          >
+            ${domain} (${count})
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDomain(domain) {
+      activeDomain = domain;
+      renderDomainFilters();
+      renderPledgeList();
+      renderRoadmap();
+    }
+
+    function handlePolicySearch(val) {
+      searchKeyword = val.trim().toLowerCase();
+      renderPledgeList();
+      renderRoadmap();
+    }
+
+    function togglePledge(id) {
+      if (openPledgeIds.has(id)) {
+        openPledgeIds.delete(id);
+      } else {
+        openPledgeIds.add(id);
+      }
+      renderPledgeList();
+    }
+
+    function expandAllVisible() {
+      ALL_65_POLICIES.filter(filterPolicyItem).forEach(p => openPledgeIds.add(p.id));
+      renderPledgeList();
+    }
+
+    function collapseAllPledges() {
+      openPledgeIds.clear();
+      renderPledgeList();
+    }
+
+    function renderPledgeList() {
+      const container = document.getElementById('pledgeHairlineList');
+      const heading = document.getElementById('selectedDomainHeading');
+      const countText = document.getElementById('selectedDomainCount');
+      const searchLabel = document.getElementById('searchCountLabel');
+
+      const filtered = ALL_65_POLICIES.filter(filterPolicyItem);
+
+      heading.textContent = activeDomain === '전체' ? '전체 9대 분야 65대 정책' : `${activeDomain} 분야 정책`;
+      countText.textContent = activeDomain === '전체' && !searchKeyword
+        ? `총 ${ALL_65_POLICIES.length}개 정책 전수 수록 (p01 — p65)`
+        : `조건 일치 정책 ${filtered.length}건 / 전체 ${ALL_65_POLICIES.length}개`;
+      searchLabel.textContent = activeDomain === '전체' && !searchKeyword
+        ? `총 ${ALL_65_POLICIES.length}개 정책`
+        : `${filtered.length} / ${ALL_65_POLICIES.length}개`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="padding: 40px 0; text-align: center; color: var(--ink-muted); font-size: 14px;">
+            선택한 분야 또는 검색어에 해당하는 공약이 없습니다.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isOpen = openPledgeIds.has(item.id);
+        return `
+          <article class="pledge-row ${isOpen ? 'open' : ''}">
+            <button
+              type="button"
+              class="pledge-trigger"
+              aria-expanded="${isOpen}"
+              onclick="togglePledge('${item.id}')"
+            >
+              <span class="pledge-num">${item.id.toUpperCase()}</span>
+              <span class="pledge-domain">${item.category}</span>
+              <span class="pledge-title">${item.title}</span>
+              <span class="pledge-month-tag">${item.monthLabel}</span>
+              <span class="pledge-plus" aria-hidden="true">+</span>
+            </button>
+
+            <div class="pledge-drawer">
+              <div class="pledge-detail-grid">
+                <div class="pledge-detail-col">
+                  <h5>01. 어떤 것이 문제인가 (현황)</h5>
+                  <p>${item.problem}</p>
+                </div>
+                <div class="pledge-detail-col">
+                  <h5>02. 어떻게 해결할 것인가 (방안)</h5>
+                  <p>${item.solution}</p>
+                </div>
+                <div class="pledge-detail-col">
+                  <h5>03. 해결했을 때 결과물 (성과)</h5>
+                  <p>${item.outcome}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleRoadmapPolicy(id) {
+      if (openRoadmapPolicyIds.has(id)) {
+        openRoadmapPolicyIds.delete(id);
+      } else {
+        openRoadmapPolicyIds.add(id);
+      }
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmapTimeline');
+      container.innerHTML = ROADMAP_DATA.map(step => {
+        const filteredItems = step.policies.filter(p =>
+          filterPolicyItem({ ...p, monthId: step.id, monthLabel: step.label })
+        );
+
+        let itemsHtml = '';
+        if (step.id === '2027-12' && filteredItems.length === 0) {
+          itemsHtml = `
+            <ul class="roadmap-items">
+              <li>
+                <div class="roadmap-item-btn" style="cursor: default;">
+                  <span class="item-id">FINAL</span>
+                  <span class="item-cat">임기 최종 결산</span>
+                  <span class="item-name">65대 공약 연간 최종 이행률 보고서, 연간 회계 총결산 공고 및 디지털 정책 아카이브 차기 인계</span>
+                  <span></span>
+                </div>
+              </li>
+            </ul>
+          `;
+        } else if (filteredItems.length === 0) {
+          itemsHtml = `
+            <p style="font-size: 13px; color: var(--ink-muted); padding: 8px 0;">
+              선택한 분야·검색 조건에 해당하는 해당 월 공약이 없습니다.
+            </p>
+          `;
+        } else {
+          itemsHtml = `
+            <ul class="roadmap-items">
+              ${filteredItems.map(it => {
+                const isOpen = openRoadmapPolicyIds.has(it.id);
+                return `
+                  <li class="${isOpen ? 'open' : ''}">
+                    <button type="button" class="roadmap-item-btn" onclick="toggleRoadmapPolicy('${it.id}')">
+                      <span class="item-id">${it.id.toUpperCase()}</span>
+                      <span class="item-cat">${it.category}</span>
+                      <span class="item-name">${it.title}</span>
+                      <span style="text-align:right; color: var(--ink-muted);">${isOpen ? '−' : '+'}</span>
+                    </button>
+                    <div class="roadmap-item-detail">
+                      <p><strong>① 문제점(현황)</strong> ${it.problem}</p>
+                      <p><strong>② 해결 방안</strong> ${it.solution}</p>
+                      <p><strong>③ 기대 결과물</strong> ${it.outcome}</p>
+                    </div>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          `;
+        }
+
+        return `
+          <article class="roadmap-step ${step.isMajor ? 'major' : ''}">
+            <span class="roadmap-node" aria-hidden="true"></span>
+            <div class="roadmap-head">
+              <h3 class="roadmap-month">${step.label}</h3>
+              <span class="roadmap-phase">${step.step} · ${step.tag} (${step.policies.length}개 정책)</span>
+            </div>
+            <p class="roadmap-summary">${step.memo}</p>
+            ${itemsHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function switchArchiveTab(tabName, btnEl) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+
+      document.querySelectorAll('.archive-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.getElementById(`panel-${tabName}`).classList.add('active');
+    }
+
+    function switchArchiveTabByName(tabName) {
+      const btnEl = document.getElementById(`tab-btn-${tabName}`);
+      switchArchiveTab(tabName, btnEl);
+    }
+
+    /* ==========================================================================
+       스크롤 기반 미세 인터랙션 (1px 크림슨 패스 진행선 & 차분한 텍스트 안착)
+       ========================================================================== */
+    function initEditorialInteractions() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      const spineWrapper = document.getElementById('spineWrapper');
+      const spineProgress = document.getElementById('spineProgress');
+      const navLinks = document.querySelectorAll('.index-nav a');
+      const sections = ['philosophy', 'pledges', 'candidates'].map(id => document.getElementById(id));
+
+      window.addEventListener('scroll', () => {
+        if (spineWrapper && spineProgress) {
+          const rect = spineWrapper.getBoundingClientRect();
+          const windowHeight = window.innerHeight;
+          const totalScrollable = rect.height;
+          const scrolled = Math.min(Math.max(windowHeight * 0.45 - rect.top, 0), totalScrollable);
+          const pct = totalScrollable > 0 ? (scrolled / totalScrollable) * 100 : 0;
+          spineProgress.style.height = `${pct}%`;
+        }
+
+        const scrollPos = window.scrollY + 180;
+        let currentId = '';
+        sections.forEach(sec => {
+          if (sec && sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach(link => {
+          const href = link.getAttribute('href').replace('#', '');
+          link.classList.toggle('active', href === currentId);
+        });
+      }, { passive: true });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDomainFilters();
+      renderPledgeList();
+      renderRoadmap();
+      initEditorialInteractions();
+    });
+  </script>
+</body>
+</html>
